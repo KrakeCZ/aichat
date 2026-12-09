@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/CMakeFiles/htp-v85"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/CMakeFiles/htp-v85.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/CMakeFiles/htp-v85-complete.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-build.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-configure.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-download.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-install.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-mkdir.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-patch.rule"
+		},
+		{
+			"file" : "C:/SS24_V3_OK_preAgent_/build-android-hexagon67-arm64/ggml/src/ggml-hexagon/htp-v85-prefix/src/htp-v85-stamp/htp-v85-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"htp-v85"
+		],
+		"name" : "htp-v85"
+	}
+}

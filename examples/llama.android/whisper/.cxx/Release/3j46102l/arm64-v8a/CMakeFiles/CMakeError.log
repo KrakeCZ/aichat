@@ -1,0 +1,155 @@
+Checking whether the ASM compiler is GNU using "--version" did not match "(GNU assembler)|(GCC)|(Free Software Foundation)":
+Android (13818152, based on r563880b) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)
+Target: x86_64-w64-windows-gnu
+Thread model: posix
+InstalledDir: C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/bin
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_c9359 && [1/2] Building C object CMakeFiles/cmTC_c9359.dir/src.c.o
+FAILED: CMakeFiles/cmTC_c9359.dir/src.c.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DCMAKE_HAVE_LIBC_PTHREAD  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fPIE -std=gnu11 -MD -MT CMakeFiles/cmTC_c9359.dir/src.c.o -MF CMakeFiles\cmTC_c9359.dir\src.c.o.d -o CMakeFiles/cmTC_c9359.dir/src.c.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.c
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.c:13:3: error: call to undeclared function 'pthread_cancel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   13 |   pthread_cancel(thread);
+      |   ^
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.c:13:3: note: did you mean 'pthread_once'?
+C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/pthread.h:250:5: note: 'pthread_once' declared here
+  250 | int pthread_once(pthread_once_t* _Nonnull __once, void (* _Nonnull __init_routine)(void));
+      |     ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+#include <pthread.h>
+
+static void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+
+Performing C++ SOURCE FILE Test GGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_23816 && [1/2] Building CXX object CMakeFiles/cmTC_23816.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_23816.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DGGML_COMPILER_SUPPORTS_FP16_FORMAT_I3E  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE   -mfp16-format=ieee -std=gnu++17 -MD -MT CMakeFiles/cmTC_23816.dir/src.cxx.o -MF CMakeFiles\cmTC_23816.dir\src.cxx.o.d -o CMakeFiles/cmTC_23816.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+clang++: error: unknown argument: '-mfp16-format=ieee'
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+int main() { return 0; }
+Performing C++ SOURCE FILE Test HAVE_DOTPROD failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_d06bb && [1/2] Building CXX object CMakeFiles/cmTC_d06bb.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_d06bb.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DHAVE_DOTPROD  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE -std=gnu++17 -MD -MT CMakeFiles/cmTC_d06bb.dir/src.cxx.o -MF CMakeFiles\cmTC_d06bb.dir\src.cxx.o.d -o CMakeFiles/cmTC_d06bb.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx:3:24: error: "Feature DOTPROD is not defined"
+    3 |                     #  error "Feature DOTPROD is not defined"
+      |                        ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+                    #if !defined(__ARM_FEATURE_DOTPROD)
+                    #  error "Feature DOTPROD is not defined"
+                    #endif
+                    int main() { return 0; }
+                    
+Performing C++ SOURCE FILE Test HAVE_SVE failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_1af41 && [1/2] Building CXX object CMakeFiles/cmTC_1af41.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_1af41.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DHAVE_SVE  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE -std=gnu++17 -MD -MT CMakeFiles/cmTC_1af41.dir/src.cxx.o -MF CMakeFiles\cmTC_1af41.dir\src.cxx.o.d -o CMakeFiles/cmTC_1af41.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx:3:24: error: "Feature SVE is not defined"
+    3 |                     #  error "Feature SVE is not defined"
+      |                        ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+                    #if !defined(__ARM_FEATURE_SVE)
+                    #  error "Feature SVE is not defined"
+                    #endif
+                    int main() { return 0; }
+                    
+Performing C++ SOURCE FILE Test HAVE_MATMUL_INT8 failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_34c14 && [1/2] Building CXX object CMakeFiles/cmTC_34c14.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_34c14.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DHAVE_MATMUL_INT8  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE -std=gnu++17 -MD -MT CMakeFiles/cmTC_34c14.dir/src.cxx.o -MF CMakeFiles\cmTC_34c14.dir\src.cxx.o.d -o CMakeFiles/cmTC_34c14.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx:3:24: error: "Feature MATMUL_INT8 is not defined"
+    3 |                     #  error "Feature MATMUL_INT8 is not defined"
+      |                        ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+                    #if !defined(__ARM_FEATURE_MATMUL_INT8)
+                    #  error "Feature MATMUL_INT8 is not defined"
+                    #endif
+                    int main() { return 0; }
+                    
+Performing C++ SOURCE FILE Test HAVE_FP16_VECTOR_ARITHMETIC failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_93dec && [1/2] Building CXX object CMakeFiles/cmTC_93dec.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_93dec.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DHAVE_FP16_VECTOR_ARITHMETIC  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE -std=gnu++17 -MD -MT CMakeFiles/cmTC_93dec.dir/src.cxx.o -MF CMakeFiles\cmTC_93dec.dir\src.cxx.o.d -o CMakeFiles/cmTC_93dec.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx:3:24: error: "Feature FP16_VECTOR_ARITHMETIC is not defined"
+    3 |                     #  error "Feature FP16_VECTOR_ARITHMETIC is not defined"
+      |                        ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+                    #if !defined(__ARM_FEATURE_FP16_VECTOR_ARITHMETIC)
+                    #  error "Feature FP16_VECTOR_ARITHMETIC is not defined"
+                    #endif
+                    int main() { return 0; }
+                    
+Performing C++ SOURCE FILE Test HAVE_SME failed with the following output:
+Change Dir: C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:\Users\x\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe cmTC_6bded && [1/2] Building CXX object CMakeFiles/cmTC_6bded.dir/src.cxx.o
+FAILED: CMakeFiles/cmTC_6bded.dir/src.cxx.o 
+C:\Users\x\AppData\Local\Android\Sdk\ndk\29.0.13846066\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe --target=aarch64-none-linux-android33 --sysroot=C:/Users/x/AppData/Local/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/windows-x86_64/sysroot -DHAVE_SME  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security    -fPIE -std=gnu++17 -MD -MT CMakeFiles/cmTC_6bded.dir/src.cxx.o -MF CMakeFiles\cmTC_6bded.dir\src.cxx.o.d -o CMakeFiles/cmTC_6bded.dir/src.cxx.o -c C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx
+C:/SS24_V3_OK_preAgent_/examples/llama.android/whisper/.cxx/Release/3j46102l/arm64-v8a/CMakeFiles/CMakeTmp/src.cxx:3:24: error: "Feature SME is not defined"
+    3 |                     #  error "Feature SME is not defined"
+      |                        ^
+1 error generated.
+ninja: build stopped: subcommand failed.
+
+
+Source file was:
+
+                    #if !defined(__ARM_FEATURE_SME)
+                    #  error "Feature SME is not defined"
+                    #endif
+                    int main() { return 0; }
+                    
